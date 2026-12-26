@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初二上册数学练习</title>
+<style>
+:root{
+  --dsh-bg:#ffffff;--dsh-surface:#f6f7f9;--dsh-text:#1a1d24;--dsh-text-2:#5b6472;--dsh-text-3:#9aa3b2;
+  --dsh-accent:#2563eb;--dsh-on-accent:#ffffff;--dsh-border:#e3e6ec;
+  --dsh-success:#16a34a;--dsh-warning:#d97706;--dsh-danger:#dc2626;
+  --dsh-radius:12px;--dsh-pad:16px;
+  --dsh-font:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --dsh-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:var(--dsh-pad);font:15px/1.55 var(--dsh-font);color:var(--dsh-text);background:transparent}
+h1{font-size:20px;margin:0 0 4px}
+.muted{color:var(--dsh-text-3);font-size:12px}
+.topbar{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.topbar .prog{flex:1;text-align:center;color:var(--dsh-text-2);font-size:13px}
+.topbar .score{color:var(--dsh-accent);font-weight:600;font-size:13px}
+.card{background:var(--dsh-surface);border:1px solid var(--dsh-border);border-radius:var(--dsh-radius);padding:12px;margin-bottom:10px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--dsh-accent) 14%,transparent);color:var(--dsh-accent)}
+.badge.gray{background:transparent;color:var(--dsh-text-2);box-shadow:inset 0 0 0 1px var(--dsh-border)}
+.stem{font-size:16px;line-height:1.65;white-space:pre-wrap;margin-bottom:10px}
+.fig{margin:6px 0 10px;color:var(--dsh-text)}
+.fig svg{display:block;width:100%;max-width:220px;height:auto;margin:0 auto;overflow:visible}
+.fig svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fig svg path.f{fill:currentColor}
+.fig svg text{fill:currentColor;stroke:none;font-size:12px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:10px 12px;margin:6px 0;border-radius:10px;border:1px solid var(--dsh-border);background:var(--dsh-surface);color:var(--dsh-text);font-size:15px;cursor:pointer}
+.opt.sel{border-color:var(--dsh-accent);background:color-mix(in srgb,var(--dsh-accent) 12%,var(--dsh-surface))}
+.opt.right{border-color:var(--dsh-success);background:color-mix(in srgb,var(--dsh-success) 16%,var(--dsh-surface))}
+.opt.wrong{border-color:var(--dsh-danger);background:color-mix(in srgb,var(--dsh-danger) 14%,var(--dsh-surface))}
+.opt:disabled{cursor:default}
+input[type=text]{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--dsh-border);border-radius:10px;font-size:16px;background:var(--dsh-surface);color:var(--dsh-text)}
+.btn{display:block;width:100%;min-height:44px;margin:8px 0;border-radius:999px;border:none;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--dsh-accent);color:var(--dsh-on-accent)}
+.btn.ghost{background:transparent;color:var(--dsh-text);box-shadow:inset 0 0 0 1px var(--dsh-border)}
+.btnrow{display:flex;gap:8px}
+.btnrow>.btn{flex:1}
+.small{width:auto;min-height:36px;padding:0 12px;margin:0}
+.result{border-top:1px solid var(--dsh-border);margin-top:12px;padding-top:12px}
+.verdict{font-size:16px;font-weight:600;margin-bottom:6px}
+.verdict.ok{color:var(--dsh-success)}
+.verdict.no{color:var(--dsh-danger)}
+.kv{font-size:14px;line-height:1.6;margin:4px 0;color:var(--dsh-text-2)}
+.kv b{color:var(--dsh-text)}
+.explain{white-space:pre-wrap;font-size:14px;line-height:1.65;color:var(--dsh-text-2);margin-top:8px;padding-top:8px;border-top:1px dashed var(--dsh-border)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--dsh-border);background:transparent;color:var(--dsh-text);font-size:13px;cursor:pointer}
+.chip.on{background:var(--dsh-accent);color:var(--dsh-on-accent);border-color:var(--dsh-accent)}
+.search{display:flex;gap:8px;align-items:center}
+.search input{flex:1}
+.search .btn{flex:0 0 auto}
+.label{font-size:12px;color:var(--dsh-text-3);margin:12px 0 2px}
+.metric-row{display:flex;gap:8px;margin:12px 0}
+.metric-row .m{flex:1;background:var(--dsh-surface);border:1px solid var(--dsh-border);border-radius:var(--dsh-radius);padding:12px 6px;text-align:center}
+.m .num{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.m .cap{font-size:11px;color:var(--dsh-text-3)}
+.rec{background:var(--dsh-surface);border:1px solid var(--dsh-border);border-radius:10px;padding:10px 12px;margin:6px 0}
+.rec .t{font-size:13px;color:var(--dsh-text-2)}
+.rec .ok{color:var(--dsh-success);font-weight:600}
+.rec .no{color:var(--dsh-danger);font-weight:600}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <h1>初二上册数学练习</h1>
+  <div class="muted">单选 · 多选 · 填空　中上难度　作答自动判分并给出解析</div>
+
+  <div class="label">搜索题目 / 知识点</div>
+  <div class="search">
+    <input type="text" id="kw" placeholder="如：因式分解、全等、分式方程、三角形…">
+    <button class="btn primary small" id="goSearch">搜索</button>
+  </div>
+
+  <div class="label">章节</div>
+  <div class="chips" id="chapChips"></div>
+  <div class="label">题型</div>
+  <div class="chips" id="typeChips"></div>
+  <div class="label">难度</div>
+  <div class="chips" id="diffChips"></div>
+
+  <div class="muted" id="count" style="margin:12px 0"></div>
+  <button class="btn primary" id="start">开始练习（全部匹配题）</button>
+  <div class="btnrow">
+    <button class="btn ghost" id="random10">随机 10 题</button>
+    <button class="btn ghost" id="wrongbook">错题本</button>
+  </div>
+</div>
+
+<div id="quiz" hidden>
+  <div class="topbar">
+    <button class="btn ghost small" id="backHome">‹ 返回</button>
+    <div class="prog" id="prog"></div>
+    <div class="score" id="scoreTxt"></div>
+  </div>
+  <div class="card" id="qcard"></div>
+  <button class="btn primary" id="submit">提交答案</button>
+  <div class="result" id="resultBox" hidden></div>
+  <button class="btn primary" id="next" hidden>下一题</button>
+</div>
+
+<div id="result" hidden>
+  <h1>练习结果</h1>
+  <div class="metric-row">
+    <div class="m"><div class="num" id="rScore"></div><div class="cap">答对</div></div>
+    <div class="m"><div class="num" id="rRate"></div><div class="cap">正确率</div></div>
+    <div class="m"><div class="num" id="rTotal"></div><div class="cap">总题数</div></div>
+  </div>
+  <div class="label">答题记录</div>
+  <div id="rList"></div>
+  <button class="btn primary" id="again">再练一次（本题集）</button>
+  <div class="btnrow">
+    <button class="btn ghost" id="redoWrong">重做错题</button>
+    <button class="btn primary" id="backHome2">返回首页</button>
+  </div>
+</div>
+
+<script>
+var CHAP={tri:"第十一章 三角形",cong:"第十二章 全等三角形",sym:"第十三章 轴对称",poly:"第十四章 整式的乘法与因式分解",frac:"第十五章 分式"};
+var TYPE={single:"单选",multi:"多选",blank:"填空"};
+var DIFF={中:"中等",难:"较难"};
+
+var BANK=[
+{c:"tri",t:"三边关系",y:"single",d:"中",s:"下列长度的三条线段中，能组成三角形的是（　）",
+ o:["2cm，3cm，6cm","3cm，4cm，7cm","5cm，6cm，12cm","6cm，8cm，10cm"],a:"D",
+ w:"三角形两边之和大于第三边。\nA：2+3=5＜6，不能；\nB：3+4=7=7（等于也不行）；\nC：5+6=11＜12，不能；\nD：6+8=14＞10，能组成三角形。选 D。"},
+
+{c:"tri",t:"三边关系",y:"blank",d:"中",s:"已知三角形两边长分别为 3 和 7，第三边长为偶数，则第三边的长为______。",a:"6或8",k:["6","8","8或6"],
+ w:"设第三边为 x，则 7-3＜x＜7+3，即 4＜x＜10。\n在 4 到 10 之间的偶数有 6、8，所以第三边长为 6 或 8。"},
+
+{c:"tri",t:"内角和",y:"single",d:"中",s:"在△ABC中，∠A=2∠B，∠C=∠A+∠B，则∠A等于（　）",
+ o:["30°","60°","90°","120°"],a:"B",
+ w:"设∠B=x，则∠A=2x，∠C=∠A+∠B=3x。\n三角形内角和：2x+x+3x=6x=180°，得 x=30°。\n所以∠A=2x=60°。选 B。"},
+
+{c:"tri",t:"多边形内角和",y:"single",d:"中",s:"一个多边形的内角和是它的外角和的 3 倍，这个多边形是（　）",
+ o:["六边形","七边形","八边形","九边形"],a:"C",
+ w:"多边形外角和恒为 360°，内角和=3×360°=1080°。\n由 (n-2)×180°=1080°，得 n-2=6，n=8。\n这是八边形。选 C。"},
+
+{c:"tri",t:"三角形性质",y:"multi",d:"中",s:"关于三角形，下列说法正确的是（　）（多选）",
+ o:["三角形具有稳定性","三角形两边之和一定大于第三边","三角形的外角等于相邻两个内角之和","三角形的一个外角大于任何一个与它不相邻的内角"],a:["A","B","D"],
+ w:"A：三角形具有稳定性，正确；\nB：两边之和大于第三边，正确；\nC：外角等于「不相邻」两内角之和，不是相邻两内角，错误；\nD：外角大于任一不相邻内角，正确。\n选 A、B、D。"},
+
+{c:"tri",t:"角平分线与高",y:"blank",d:"难",s:"在△ABC中，∠B=40°，∠C=60°，AD是BC边上的高，AE是∠BAC的平分线，则∠DAE=______°。",a:"10°",k:["10"],
+ w:"∠A=180°-40°-60°=80°，AE平分∠A，所以∠BAE=40°。\nAD⊥BC，在Rt△ABD中，∠BAD=90°-∠B=50°。\n∠DAE=∠BAD-∠BAE=50°-40°=10°。"},
+
+{c:"tri",t:"外角",y:"single",d:"难",s:"三角形的三个外角中，钝角最多有（　）",
+ o:["1 个","2 个","3 个","0 个"],a:"C",
+ w:"三角形的内角中，锐角至少有 2 个；锐角的外角是钝角。\n当三角形是锐角三角形时，三个内角都是锐角，三个外角都是钝角。\n所以钝角外角最多有 3 个。选 C。"},
+
+{c:"tri",t:"角平分线交点",y:"single",d:"难",s:"在△ABC中，∠A=80°，∠B的平分线与∠C的平分线相交于点O，则∠BOC等于（　）",
+ o:["100°","120°","130°","140°"],a:"C",
+ w:"∠BOC=180°-(∠B/2+∠C/2)=180°-(∠B+∠C)/2。\n∠B+∠C=180°-∠A=100°，所以∠BOC=180°-50°=130°。\n（也可记结论：两内角平分线夹角=90°+∠A/2=130°）选 C。"},
+
+{c:"tri",t:"多边形外角",y:"blank",d:"中",s:"一个正多边形的每个外角都是 45°，则这个正多边形的边数是______。",a:"8",
+ w:"正多边形的外角和恒为 360°。\n边数=360°÷45°=8，是正八边形。"},
+
+{c:"cong",t:"全等判定",y:"single",d:"中",s:"下列条件中，不能判定两个三角形全等的是（　）",
+ o:["两边及其夹角对应相等","两角及其夹边对应相等","三个角对应相等","三边对应相等"],a:"C",
+ w:"A：SAS；B：ASA；D：SSS，都能判定全等。\nC：三个角对应相等（AAA）只能判定形状相同，不能判定全等。选 C。"},
+
+{c:"cong",t:"全等性质",y:"single",d:"中",s:"已知△ABC≌△DEF，AB=5，BC=6，△DEF的周长为16，则AC的长为（　）",
+ o:["4","5","6","7"],a:"B",
+ w:"全等三角形对应边相等，周长也相等。\n△ABC周长=△DEF周长=16，\nAC=16-AB-BC=16-5-6=5。选 B。"},
+
+{c:"cong",t:"HL判定",y:"single",d:"中",s:"下列全等三角形的判定方法中，只能用于直角三角形的是（　）",
+ o:["SSS","HL","SAS","ASA"],a:"B",
+ w:"HL（斜边、直角边）是直角三角形特有的判定方法：斜边和一条直角边分别相等的两个直角三角形全等。选 B。"},
+
+{c:"cong",t:"全等性质",y:"multi",d:"中",s:"若△ABC≌△A′B′C′，则下列结论一定正确的是（　）（多选）",
+ o:["AB=A′B′","∠A=∠A′","两个三角形的面积相等","两个三角形的周长相等"],a:["A","B","C","D"],
+ w:"全等三角形的对应边相等（A）、对应角相等（B），\n全等三角形完全重合，所以面积、周长都相等（C、D）。\n全选 A、B、C、D。"},
+
+{c:"cong",t:"SSS判定",y:"blank",d:"中",s:"已知AB=DE，BC=EF，AC=DF，则△ABC≌△DEF的依据是______（填字母，如SSS）。",a:"SSS",k:["边边边"],
+ w:"两个三角形的三组边分别对应相等（AB=DE，BC=EF，AC=DF），\n依据「边边边」判定，即 SSS。"},
+
+{c:"cong",t:"SAS判定",y:"single",d:"中",s:"在△ABC和△DEF中，AB=DE，∠A=∠D，AC=DF，则两三角形全等的依据是（　）",
+ o:["SSS","SAS","ASA","AAS"],a:"B",
+ w:"已知两边（AB=DE、AC=DF）及其夹角（∠A=∠D）对应相等，\n符合「边角边」SAS。选 B。"},
+
+{c:"cong",t:"等腰全等综合",y:"single",d:"难",s:"在△ABC中，AB=AC，BD⊥AC于D，CE⊥AB于E，BD与CE交于点O。下列结论错误的是（　）",
+ o:["△ABD≌△ACE","BO=CO","AO平分∠BAC","△ABC是等边三角形"],a:"D",
+ w:"A：△ABD与△ACE都有直角，公共角∠A，斜边 AB=AC，可证全等（AAS）；\nB、C：等腰三角形两腰上的高相等、交点在对称轴上，故 BO=CO 且 AO 平分∠A。\nD：题目只给出 AB=AC（等腰），未给出 AB=BC，不能推出等边。选 D。"},
+
+{c:"sym",t:"轴对称图形",y:"single",d:"中",s:"下列图形中，不是轴对称图形的是（　）",
+ o:["线段","角","平行四边形","等腰三角形"],a:"C",
+ w:"线段、角、等腰三角形都是轴对称图形。\n一般的平行四边形（非矩形、非菱形）沿任何直线对折都不能重合，不是轴对称图形。选 C。"},
+
+{c:"sym",t:"对称轴",y:"single",d:"中",s:"等边三角形有（　）条对称轴",
+ o:["1","2","3","无数"],a:"C",
+ w:"等边三角形三条边、三个角都相等，\n每条边的垂直平分线都是对称轴，共 3 条。选 C。"},
+
+{c:"sym",t:"垂直平分线",y:"single",d:"中",s:"到线段两个端点距离相等的点，一定在（　）",
+ o:["这条线段的垂直平分线上","这条线段的中点上","这条线段上","这条线段的外部"],a:"A",
+ w:"线段垂直平分线的性质：垂直平分线上的点到线段两端点距离相等；\n反过来，到两端点距离相等的点都在垂直平分线上。选 A。"},
+
+{c:"sym",t:"角平分线",y:"single",d:"中",s:"到角两边距离相等的点，一定在（　）",
+ o:["这个角的平分线上","这个角的一边上","这个角的顶点上","这个角的外部"],a:"A",
+ w:"角平分线性质：角平分线上的点到角两边距离相等；\n反过来，到角两边距离相等的点都在角平分线上。选 A。"},
+
+{c:"sym",t:"等腰三角形",y:"single",d:"中",s:"等腰三角形的一个角是 70°，则它的顶角是（　）",
+ o:["70°","40°","70°或40°","70°或55°"],a:"C",
+ w:"若 70° 是顶角，则顶角为 70°；\n若 70° 是底角，则顶角=180°-70°×2=40°。\n所以顶角是 70° 或 40°。选 C。"},
+
+{c:"sym",t:"等腰三角形",y:"blank",d:"中",s:"等腰三角形的一边长为 4，另一边长为 9，则它的周长为______。",a:"22",
+ w:"若腰为 4，则三边为 4、4、9，而 4+4=8＜9，不能组成三角形；\n所以腰为 9，三边为 9、9、4，周长=9+9+4=22。"},
+
+{c:"sym",t:"坐标对称",y:"single",d:"中",s:"点 A(2，-3) 关于 x 轴对称的点的坐标是（　）",
+ o:["(2，3)","(-2，-3)","(-2，3)","(2，-3)"],a:"A",
+ w:"关于 x 轴对称：横坐标不变，纵坐标取相反数。\n(2，-3) → (2，3)。选 A。"},
+
+{c:"sym",t:"坐标对称",y:"blank",d:"中",s:"若点 A(a，3) 与点 B(2，b) 关于 y 轴对称，则 a+b=______。",a:"1",
+ w:"关于 y 轴对称：纵坐标相同、横坐标互为相反数。\n所以 b=3，a=-2，a+b=-2+3=1。"},
+
+{c:"sym",t:"等腰三角形",y:"single",d:"难",s:"等腰三角形腰上的高与底边所夹的角，等于（　）",
+ o:["顶角的一半","底角的一半","顶角","底角"],a:"A",
+ w:"设顶角为 A，则底角=(180°-A)/2=90°-A/2。\n腰上的高与底边在直角三角形中，所求夹角=90°-底角=90°-(90°-A/2)=A/2。\n即等于顶角的一半。选 A。"},
+
+{c:"poly",t:"幂的运算",y:"single",d:"中",s:"下列计算正确的是（　）",
+ o:["a²·a³=a⁶","(a²)³=a⁵","a⁶÷a²=a³","(a²)³=a⁶"],a:"D",
+ w:"A：a²·a³=a²⁺³=a⁵，错误；\nB：(a²)³=a²ˣ³=a⁶，错误；\nC：a⁶÷a²=a⁶⁻²=a⁴，错误；\nD：(a²)³=a⁶，正确。选 D。"},
+
+{c:"poly",t:"幂的运算",y:"single",d:"中",s:"计算 (-2a²b)³ 的结果是（　）",
+ o:["-6a⁶b³","-8a⁶b³","8a⁶b³","-8a⁵b³"],a:"B",
+ w:"(-2a²b)³=(-2)³·(a²)³·b³=-8·a⁶·b³=-8a⁶b³。选 B。"},
+
+{c:"poly",t:"完全平方公式",y:"single",d:"中",s:"计算 (2x-3y)² 的结果是（　）",
+ o:["4x²-9y²","4x²+9y²","4x²-12xy+9y²","4x²+12xy+9y²"],a:"C",
+ w:"(a-b)²=a²-2ab+b²。\n(2x-3y)²=(2x)²-2·2x·3y+(3y)²=4x²-12xy+9y²。选 C。"},
+
+{c:"poly",t:"平方差公式",y:"single",d:"中",s:"计算 (x+3)(x-3) 的结果是（　）",
+ o:["x²-6x+9","x²-9","x²+9","x²-6"],a:"B",
+ w:"(a+b)(a-b)=a²-b²。\n(x+3)(x-3)=x²-3²=x²-9。选 B。"},
+
+{c:"poly",t:"平方差公式",y:"blank",d:"中",s:"计算 2019²-2018×2020 = ______。",a:"1",
+ w:"2018×2020=(2019-1)(2019+1)=2019²-1。\n原式=2019²-(2019²-1)=1。"},
+
+{c:"poly",t:"完全平方式",y:"blank",d:"难",s:"若 x²+2(m-3)x+16 是完全平方式，则 m=______。",a:"7或-1",k:["-1或7"],
+ w:"完全平方式形如 (x±4)²=x²±8x+16。\n所以一次项系数 2(m-3)=±8，即 m-3=±4。\nm=3+4=7 或 m=3-4=-1。"},
+
+{c:"poly",t:"因式分解",y:"single",d:"中",s:"把 x²-6x+9 分解因式，结果是（　）",
+ o:["(x-3)²","(x+3)²","(x-3)(x+3)","x(x-6)+9"],a:"A",
+ w:"x²-6x+9 是完全平方式，首尾分别是 x² 和 3²，中间 -2·x·3。\nx²-6x+9=(x-3)²。选 A。"},
+
+{c:"poly",t:"因式分解",y:"single",d:"中",s:"分解因式 a²-4b² 的结果是（　）",
+ o:["(a-2b)(a+2b)","(a-2b)²","(a+2b)²","a(a-4b²)"],a:"A",
+ w:"平方差公式：a²-4b²=a²-(2b)²=(a-2b)(a+2b)。选 A。"},
+
+{c:"poly",t:"因式分解",y:"blank",d:"中",s:"分解因式：3a²-6a = ______。",a:"3a(a-2)",k:["(a-2)3a","3a(a−2)"],
+ w:"提取公因式 3a：\n3a²-6a=3a·a-3a·2=3a(a-2)。"},
+
+{c:"poly",t:"因式分解",y:"single",d:"中",s:"分解因式 (a+b)²-4(a+b)+4 的结果是（　）",
+ o:["(a+b-2)²","(a+b+2)²","(a+b-4)²","(a-b-2)²"],a:"A",
+ w:"令 t=a+b，则原式=t²-4t+4=(t-2)²。\n把 t=a+b 代回：(a+b-2)²。选 A。"},
+
+{c:"poly",t:"完全平方变形",y:"single",d:"中",s:"已知 a+b=5，ab=6，则 a²+b² 的值是（　）",
+ o:["13","19","25","11"],a:"A",
+ w:"a²+b²=(a+b)²-2ab=5²-2×6=25-12=13。选 A。"},
+
+{c:"poly",t:"因式分解",y:"single",d:"难",s:"分解因式 x⁴-1 的结果是（　）",
+ o:["(x-1)(x+1)(x²+1)","(x-1)(x³+1)","(x²-1)(x²+1)","(x-1)⁴"],a:"A",
+ w:"连续用平方差公式：\nx⁴-1=(x²-1)(x²+1)=(x-1)(x+1)(x²+1)。\nC 只分解到 (x²-1)(x²+1)，未分解彻底。选 A。"},
+
+{c:"poly",t:"幂的运算",y:"single",d:"难",s:"若 2ⁿ=3，则 2 的 (n+2) 次方 的值是（　）",
+ o:["6","12","9","5"],a:"B",
+ w:"2^(n+2)=2ⁿ·2²=3×4=12。选 B。"},
+
+{c:"poly",t:"分组分解",y:"single",d:"难",s:"把 x²-2x+1-y² 分解因式，结果是（　）",
+ o:["(x-1+y)(x-1-y)","(x+1+y)(x+1-y)","(x-1-y)²","(x+y-1)²"],a:"A",
+ w:"前三项是完全平方式：x²-2x+1=(x-1)²。\n原式=(x-1)²-y²=(x-1+y)(x-1-y)。选 A。"},
+
+{c:"poly",t:"配方",y:"blank",d:"难",s:"已知 x²+2x+y²-6y+10=0，则 x+y=______。",a:"2",
+ w:"配方：(x²+2x+1)+(y²-6y+9)=0，\n即 (x+1)²+(y-3)²=0。\n非负数之和为 0，则 x+1=0、y-3=0，得 x=-1、y=3。\nx+y=2。"},
+
+{c:"frac",t:"分式有意义",y:"single",d:"中",s:"若分式 (x-1)/(x+2) 有意义，则 x 的取值范围是（　）",
+ o:["x≠1","x≠-2","x≠2","x≠0"],a:"B",
+ w:"分式有意义要求分母不为 0：x+2≠0，即 x≠-2。选 B。"},
+
+{c:"frac",t:"分式值为0",y:"single",d:"中",s:"若分式 (x-1)/(x+2) 的值为 0，则 x 等于（　）",
+ o:["1","-2","±1","0"],a:"A",
+ w:"分式值为 0 要满足：分子=0 且分母≠0。\nx-1=0 得 x=1，此时分母 x+2=3≠0。选 A。"},
+
+{c:"frac",t:"分式化简",y:"single",d:"中",s:"化简 (x²-1)/(x+1) 的结果是（　）",
+ o:["x-1","x+1","x²-1","1/(x+1)"],a:"A",
+ w:"分子用平方差：(x²-1)/(x+1)=(x-1)(x+1)/(x+1)=x-1（x≠-1）。选 A。"},
+
+{c:"frac",t:"分式加减",y:"blank",d:"中",s:"计算：1/a + 1/b = ______。",a:"(a+b)/(ab)",k:["(a+b)/ab","(b+a)/(ab)","(b+a)/ab"],
+ w:"通分：1/a+1/b=b/(ab)+a/(ab)=(a+b)/(ab)。"},
+
+{c:"frac",t:"分式方程",y:"single",d:"中",s:"解分式方程 2/(x-1) = 4/(x+1)，得 x=（　）",
+ o:["3","-3","2","-2"],a:"A",
+ w:"两边乘 (x-1)(x+1)：2(x+1)=4(x-1)，\n2x+2=4x-4，得 2x=6，x=3。\n检验：x=3 时分母均不为 0，是原方程的根。选 A。"},
+
+{c:"frac",t:"分式方程增根",y:"single",d:"中",s:"关于 x 的方程 (x+1)/(x-2) = m/(x-2) 有增根，则增根是（　）",
+ o:["x=2","x=-1","x=1","x=0"],a:"A",
+ w:"增根是使最简公分母为 0 的根。\n最简公分母为 x-2，令 x-2=0，得 x=2。选 A。"},
+
+{c:"frac",t:"负指数幂",y:"blank",d:"中",s:"计算：2⁻³ = ______。（用分数表示）",a:"1/8",k:["0.125"],
+ w:"负整数指数幂：a⁻ⁿ=1/aⁿ。\n2⁻³=1/2³=1/8。"},
+
+{c:"frac",t:"负指数幂",y:"single",d:"中",s:"计算 (1/2)⁻² 的结果是（　）",
+ o:["4","-4","1/4","-1/4"],a:"A",
+ w:"(1/2)⁻²=(2)²=4。选 A。"},
+
+{c:"frac",t:"分式应用",y:"single",d:"难",s:"一项工程，甲单独做需 a 天完成，乙单独做需 b 天完成，两人合作完成这项工程需要（　）",
+ o:["a+b 天","ab/(a+b) 天","(a+b)/ab 天","(a+b)/2 天"],a:"B",
+ w:"甲的效率为 1/a，乙的效率为 1/b，合作效率为 1/a+1/b=(a+b)/(ab)。\n合作所需时间=1÷(a+b)/(ab)=ab/(a+b) 天。选 B。"},
+
+{c:"frac",t:"分式概念",y:"multi",d:"中",s:"下列各式中，是分式的有（　）（多选）",
+ o:["1/x","(x+y)/3","2/(x+1)","x/π"],a:["A","C"],
+ w:"分式是分母中含有字母的式子。\nA：1/x 分母含字母，是分式；\nB：(x+y)/3 分母是常数 3，是整式；\nC：2/(x+1) 分母含字母，是分式；\nD：x/π 分母 π 是常数，是整式。\n选 A、C。"},
+
+{c:"frac",t:"分式整体",y:"blank",d:"难",s:"已知 1/x + 1/y = 3，则 (x+y)/(xy) = ______。",a:"3",
+ w:"把分式通分：(x+y)/(xy)=1/x+1/y。\n所以 (x+y)/(xy)=3。"},
+
+{c:"frac",t:"分式化简",y:"blank",d:"中",s:"化简：(x²-4)/(x-2) = ______。（x≠2）",a:"x+2",k:["2+x"],
+ w:"分子用平方差：(x²-4)/(x-2)=(x-2)(x+2)/(x-2)=x+2。"},
+
+{c:"poly",t:"幂与积的乘方",y:"multi",d:"中",s:"下列计算正确的是（　）（多选）",
+ o:["a³·a²=a⁵","(a³)²=a⁶","a⁶÷a²=a³","(ab)²=a²b²"],a:["A","B","D"],
+ w:"A：同底数幂相乘，指数相加 a³·a²=a⁵，正确；\nB：幂的乘方，指数相乘 (a³)²=a⁶，正确；\nC：同底数幂相除，指数相减 a⁶÷a²=a⁴，错误；\nD：积的乘方 (ab)²=a²b²，正确。\n选 A、B、D。"},
+
+{c:"sym",t:"轴对称概念",y:"multi",d:"中",s:"下列说法正确的是（　）（多选）",
+ o:["成轴对称的两个图形一定全等","两个全等的图形一定成轴对称","线段是轴对称图形","等腰三角形是轴对称图形"],a:["A","C","D"],
+ w:"A：成轴对称的两个图形沿对称轴折叠后完全重合，一定全等，正确；\nB：两个全等图形不一定存在一条直线使它们对称，错误；\nC：线段关于它的垂直平分线对称，是轴对称图形，正确；\nD：等腰三角形关于顶角平分线对称，是轴对称图形，正确。\n选 A、C、D。"},
+
+{c:"frac",t:"分式方程",y:"multi",d:"中",s:"关于分式方程，下列说法正确的是（　）（多选）",
+ o:["解分式方程必须检验","增根是使最简公分母为0的根","分式方程一定有增根","分式方程可能无解"],a:["A","B","D"],
+ w:"A：去分母可能引入增根，解分式方程必须检验，正确；\nB：增根是使最简公分母为0的根，正确；\nC：并非所有分式方程都有增根，错误；\nD：如 1/x=0 就无解，正确。\n选 A、B、D。"},
+
+{c:"sym",t:"等腰三角形",y:"single",d:"难",fig:'<svg viewBox="0 0 200 170"><path d="M55 152 L100 20 L145 152 Z"/><path d="M55 152 L127 100"/><path d="M71 84 L84 88"/><path d="M116 88 L129 84"/><path d="M94 39 A20 20 0 0 1 106 39"/><path d="M60 137 A16 16 0 0 1 68 143"/><path d="M68 143 A16 16 0 0 1 71 152"/><text x="104" y="48">36°</text><text x="100" y="12" text-anchor="middle">A</text><text x="42" y="165">B</text><text x="150" y="165">C</text><text x="137" y="98">D</text></svg>',
+ s:"如图，在△ABC中，AB=AC，∠A=36°，BD平分∠ABC交AC于点D，则∠BDC等于（　）",
+ o:["54°","72°","90°","108°"],a:"B",
+ w:"AB=AC，∠A=36°，所以∠ABC=∠C=(180°-36°)÷2=72°。\nBD平分∠ABC，所以∠DBC=72°÷2=36°。\n在△BCD中，∠BDC=180°-∠C-∠DBC=180°-72°-36°=72°。\n选 B。"},
+
+{c:"sym",t:"垂直平分线",y:"blank",d:"难",fig:'<svg viewBox="0 0 200 160"><path d="M40 70 L40 140 L160 140 Z"/><path d="M100 105 L80 140"/><path d="M40 132 L48 132 L48 140"/><path d="M100 105 L108 110 L103 117 L96 113 Z"/><path d="M126 129 L133 117"/><path d="M67 93 L74 81"/><path d="M142 140 A18 18 0 0 1 144 131"/><text x="156" y="133">30°</text><text x="32" y="66">B</text><text x="170" y="152">A</text><text x="26" y="154">C</text><text x="106" y="100">D</text><text x="82" y="154">E</text></svg>',
+ s:"如图，在Rt△ABC中，∠C=90°，∠A=30°，AB的垂直平分线交AB于点D，交AC于点E，若DE=2，则AE=______。",a:"4",
+ w:"DE是AB的垂直平分线，所以AE=BE（垂直平分线上的点到两端点距离相等）。\n在Rt△ADE中，∠A=30°，DE⊥AB，DE是30°角所对的直角边，AE是斜边。\n30°角所对直角边等于斜边的一半，即 DE=AE÷2。\n所以 AE=2×DE=2×2=4。"},
+
+{c:"sym",t:"等腰三角形",y:"single",d:"难",fig:'<svg viewBox="0 0 200 160"><path d="M30 140 L100 57 L170 140 Z"/><path d="M100 57 L100 140"/><path d="M59 93 L71 104"/><path d="M129 104 L141 93"/><path d="M86 74 A22 22 0 0 1 100 79"/><path d="M100 132 L92 132 L92 140"/><text x="96" y="90">40°</text><text x="100" y="50" text-anchor="middle">A</text><text x="16" y="154">B</text><text x="178" y="154">C</text><text x="108" y="154">D</text></svg>',
+ s:"如图，在△ABC中，AB=AC，AD⊥BC于点D，若∠BAD=40°，则∠C等于（　）",
+ o:["40°","45°","50°","55°"],a:"C",
+ w:"AB=AC，AD⊥BC，由等腰三角形三线合一可知 AD 也是顶角平分线。\n所以∠BAC=2∠BAD=80°。\n∠C=∠B=(180°-80°)÷2=50°。\n选 C。"},
+
+{c:"cong",t:"倍长中线",y:"single",d:"难",fig:'<svg viewBox="0 0 200 160"><path d="M30 140 L80 40 L170 140 Z"/><path d="M80 40 L100 140"/><path d="M65 140 L65 132"/><path d="M135 140 L135 132"/><text x="80" y="30" text-anchor="middle">A</text><text x="16" y="154">B</text><text x="178" y="154">C</text><text x="108" y="154">D</text><text x="46" y="96">5</text><text x="120" y="96">7</text></svg>',
+ s:"如图，AD是△ABC中BC边上的中线，AB=5，AC=7，则中线AD的取值范围是（　）",
+ o:["0＜AD＜6","1＜AD＜6","1＜AD＜5","2＜AD＜6"],a:"B",
+ w:"倍长中线：延长AD到点E，使DE=AD，连接CE。\n由 SAS 可证△ABD≌△ECD，所以 CE=AB=5。\n在△ACE中，AC=7，CE=5，AE=2AD。\n由三角形三边关系：|7-5|＜AE＜7+5，即 2＜2AD＜12。\n所以 1＜AD＜6。选 B。"},
+
+{c:"sym",t:"等腰三角形",y:"blank",d:"难",fig:'<svg viewBox="0 0 200 150"><path d="M30 130 L100 90 L170 130 Z"/><path d="M100 90 L76 130"/><path d="M57 96 L73 124"/><path d="M127 124 L143 96"/><path d="M53 130 L53 122"/><path d="M80 105 L96 115"/><path d="M83 100 A20 20 0 0 1 90 107"/><text x="100" y="82" text-anchor="middle">A</text><text x="16" y="142">B</text><text x="178" y="142">C</text><text x="70" y="142">D</text><text x="82" y="118">30°</text></svg>',
+ s:"如图，在△ABC中，AB=AC，点D在BC上，且BD=AD，若∠BAD=30°，则∠C=______°。",a:"30",
+ w:"在△ABD中，BD=AD，所以△ABD是等腰三角形，∠ABD=∠BAD=30°。\n点D在BC上，所以∠ABC=∠ABD=30°。\n又 AB=AC，所以∠C=∠ABC=30°。"},
+
+{c:"sym",t:"角平分线",y:"blank",d:"难",fig:'<svg viewBox="0 0 200 150"><path d="M30 130 L180 130"/><path d="M30 130 L90 26"/><path d="M30 130 L91 95"/><path d="M91 95 L91 130"/><path d="M91 95 L60 77"/><path d="M91 122 L99 122 L99 130"/><path d="M60 77 L64 70 L71 74 L67 81 Z"/><path d="M48 130 A18 18 0 0 1 46 121"/><path d="M46 121 A18 18 0 0 1 39 114"/><text x="186" y="134">A</text><text x="92" y="22">B</text><text x="14" y="134">O</text><text x="99" y="92">P</text><text x="98" y="143">C</text><text x="42" y="74">D</text></svg>',
+ s:"如图，OP平分∠AOB，PC⊥OA于点C，PD⊥OB于点D，若∠AOB=60°，OP=4，则PC=______。",a:"2",
+ w:"OP平分∠AOB，所以∠POC=∠AOB÷2=30°。\n在Rt△POC中，OP是斜边，PC是30°角所对的直角边。\n30°角所对直角边等于斜边的一半，所以 PC=OP÷2=4÷2=2。"},
+
+{c:"tri",t:"角平分线",y:"single",d:"难",fig:'<svg viewBox="0 0 210 160"><path d="M32 146 L100 28 L172 146 Z"/><path d="M172 146 L198 146"/><path d="M32 146 L188 36"/><path d="M172 146 L188 36"/><path d="M40 132 A16 16 0 0 1 45 139"/><path d="M45 139 A16 16 0 0 1 48 146"/><path d="M184 146 A18 18 0 0 1 175 128"/><text x="100" y="20" text-anchor="middle">A</text><text x="18" y="158">B</text><text x="178" y="158">C</text><text x="194" y="32">D</text></svg>',
+ s:"如图，在△ABC中，∠ABC的平分线与∠ACB的外角平分线交于点D，若∠A=60°，则∠D等于（　）",
+ o:["15°","30°","45°","60°"],a:"B",
+ w:"这是「内外角平分线夹角」的结论：三角形一个内角的平分线与不相邻外角的平分线的夹角，等于第三个角（∠A）的一半。\n即 ∠D=∠A÷2=60°÷2=30°。\n选 B。"},
+
+{c:"cong",t:"全等判定",y:"single",d:"难",fig:'<svg viewBox="0 0 200 190"><path d="M30 40 L170 40"/><path d="M30 150 L170 150"/><path d="M30 40 L170 150"/><path d="M170 40 L30 150"/><path d="M52 40 L58 36 L58 44"/><path d="M60 40 L66 36 L66 44"/><path d="M52 150 L58 146 L58 154"/><path d="M60 150 L66 146 L66 154"/><path d="M61 62 L69 73"/><path d="M131 117 L139 128"/><text x="20" y="36">A</text><text x="178" y="36">B</text><text x="178" y="162">C</text><text x="20" y="162">D</text><text x="108" y="90">O</text></svg>',
+ s:"如图，点O是AC的中点，AB∥DC，则判定△AOB≌△COD的依据是（　）",
+ o:["SSS","ASA","SAS","AAS"],a:"B",
+ w:"O是AC中点，所以AO=CO。\nAB∥DC，所以∠A=∠C、∠B=∠D（内错角）。\n在△AOB和△COD中：∠A=∠C，AO=CO，∠AOB=∠COD（对顶角）。\n两角及其夹边对应相等，依据 ASA。选 B。"},
+{c:"tri",t:"角度关系",y:"blank",d:"难",s:"在△ABC中，∠A比∠B大20°，∠C比∠A大20°，则∠B=______°。",a:"40",
+ w:"设∠B=x，则∠A=x+20°，∠C=∠A+20°=x+40°。\n三角形内角和：(x+20°)+x+(x+40°)=3x+60°=180°，得 x=40°。"},
+
+{c:"tri",t:"对角线",y:"single",d:"难",s:"若从一个多边形的一个顶点出发可引 5 条对角线，则这个多边形的内角和是（　）",
+ o:["720°","900°","1080°","1260°"],a:"C",
+ w:"从一个顶点出发的对角线条数=n-3=5，得 n=8。\n内角和=(n-2)×180°=6×180°=1080°。选 C。"},
+
+{c:"tri",t:"中线面积",y:"blank",d:"难",s:"在△ABC中，AD是BC边上的中线，若△ABD的面积为 9，则△ABC的面积为______。",a:"18",
+ w:"中线AD把△ABC分成等底（BD=DC）、等高的两个三角形，\n所以△ABD与△ACD面积相等，各占△ABC的一半。\n△ABC面积=2×9=18。"},
+
+{c:"tri",t:"外角",y:"single",d:"难",fig:'<svg viewBox="0 0 200 170"><path d="M30 150 L100 30 L170 150 Z"/><path d="M170 150 L195 150"/><path d="M172 140 A14 14 0 0 1 186 150"/><text x="100" y="22" text-anchor="middle">A</text><text x="16" y="162">B</text><text x="176" y="162">C</text><text x="192" y="162">D</text></svg>',
+ s:"如图，在△ABC中，∠A=50°，∠B=60°，则∠ACD（∠C的外角）等于（　）",
+ o:["100°","110°","120°","130°"],a:"B",
+ w:"三角形的一个外角等于与它不相邻的两个内角之和。\n∠ACD=∠A+∠B=50°+60°=110°。选 B。"},
+
+{c:"cong",t:"全等性质",y:"single",d:"难",s:"已知△ABC≌△DEF，∠A=50°，∠B=60°，则∠F等于（　）",
+ o:["50°","60°","70°","80°"],a:"C",
+ w:"∠C=180°-∠A-∠B=180°-50°-60°=70°。\n全等三角形对应角相等，所以∠F=∠C=70°。选 C。"},
+
+{c:"cong",t:"全等判定",y:"single",d:"难",s:"已知AB=DE，∠A=∠D，若依据 SAS 判定△ABC≌△DEF，还需添加的条件是（　）",
+ o:["AC=DF","BC=EF","∠B=∠E","∠C=∠F"],a:"A",
+ w:"SAS 需要「两边及其夹角」对应相等。\n已有 AB=DE、∠A=∠D，∠A 的夹边是 AB 和 AC，\n所以还需 AC=DF。选 A。"},
+
+{c:"cong",t:"全等判定",y:"blank",d:"难",fig:'<svg viewBox="0 0 200 170"><path d="M100 20 L50 110 L100 140 Z"/><path d="M100 20 L150 110 L100 140 Z"/><path d="M100 20 L100 140"/><text x="100" y="12" text-anchor="middle">A</text><text x="34" y="116">B</text><text x="156" y="116">D</text><text x="106" y="156">C</text></svg>',
+ s:"如图，AB=AD，∠BAC=∠DAC，若∠B=55°，则∠D=______°。",a:"55",
+ w:"在△ABC和△ADC中：AB=AD，∠BAC=∠DAC，AC=AC（公共边），\n由 SAS 得△ABC≌△ADC，所以∠D=∠B=55°。"},
+
+{c:"sym",t:"等腰三角形",y:"single",d:"难",s:"等腰三角形一腰上的高与另一腰的夹角为 20°，则这个等腰三角形的顶角为（　）",
+ o:["70°","110°","70°或110°","55°"],a:"C",
+ w:"分两种情况：\n① 顶角为锐角时，高在三角形内，顶角=90°-20°=70°；\n② 顶角为钝角时，高在三角形外，顶角=90°+20°=110°。\n所以顶角为 70° 或 110°。选 C。"},
+
+{c:"sym",t:"等腰三角形",y:"blank",d:"难",s:"等腰三角形的周长为 20，一边长为 6，则底边长为______。",a:"8或6",k:["6或8"],
+ w:"① 若腰长为 6，则底边=20-6×2=8，三边 6、6、8 能组成三角形；\n② 若底边为 6，则腰长=(20-6)÷2=7，三边 7、7、6 能组成三角形。\n所以底边长为 8 或 6。"},
+
+{c:"sym",t:"坐标距离",y:"single",d:"难",s:"若点 P 与点 (-3，4) 关于 y 轴对称，则点 P 到 x 轴的距离为（　）",
+ o:["3","4","-3","-4"],a:"B",
+ w:"关于 y 轴对称：纵坐标不变，所以点 P 的纵坐标为 4。\n点到 x 轴的距离等于纵坐标的绝对值，即 |4|=4。选 B。"},
+
+{c:"sym",t:"等腰三角形",y:"blank",d:"难",fig:'<svg viewBox="0 0 200 170"><path d="M53 150 L100 20 L147 150 Z"/><path d="M53 150 L136 120"/><path d="M70 82 L76 90"/><path d="M124 82 L130 90"/><path d="M136 120 L139 128 L131 130 L129 123 Z"/><path d="M95 35 A16 16 0 0 1 105 35"/><text x="100" y="12" text-anchor="middle">A</text><text x="40" y="162">B</text><text x="150" y="162">C</text><text x="146" y="118">D</text></svg>',
+ s:"如图，在△ABC中，AB=AC，BD⊥AC于点D，若∠A=40°，则∠DBC=______°。",a:"20",
+ w:"AB=AC，∠A=40°，所以∠C=(180°-40°)÷2=70°。\nBD⊥AC，在Rt△BCD中，∠DBC=90°-∠C=90°-70°=20°。"},
+
+{c:"poly",t:"幂的运算",y:"single",d:"难",s:"计算 (-a)²·a³ 的结果是（　）",
+ o:["a⁵","-a⁵","a⁶","-a⁶"],a:"A",
+ w:"(-a)²=a²（负数的偶次幂为正）。\na²·a³=a²⁺³=a⁵。选 A。"},
+
+{c:"poly",t:"幂的运算",y:"blank",d:"难",s:"已知 aᵐ=2，aⁿ=3，则 aᵐ⁺ⁿ = ______。",a:"6",
+ w:"同底数幂相乘，指数相加：aᵐ⁺ⁿ=aᵐ·aⁿ=2×3=6。"},
+
+{c:"poly",t:"幂的运算",y:"single",d:"难",s:"计算 8⁶×0.125⁶ 的结果是（　）",
+ o:["1","8","64","0.125"],a:"A",
+ w:"逆用积的乘方：(ab)ⁿ=aⁿ·bⁿ。\n8⁶×0.125⁶=(8×0.125)⁶=1⁶=1。选 A。"},
+
+{c:"poly",t:"平方差公式",y:"blank",d:"难",s:"已知 x+y=7，x-y=3，则 x²-y² = ______。",a:"21",
+ w:"平方差公式逆用：x²-y²=(x+y)(x-y)=7×3=21。"},
+
+{c:"poly",t:"完全平方公式",y:"single",d:"难",s:"已知 x²+y²=10，xy=3，则 (x+y)² 的值为（　）",
+ o:["16","13","19","10"],a:"A",
+ w:"(x+y)²=x²+y²+2xy=10+2×3=16。选 A。"},
+
+{c:"poly",t:"因式分解",y:"blank",d:"难",s:"分解因式：x²+5x+6 = ______。",a:"(x+2)(x+3)",k:["(x+3)(x+2)"],
+ w:"十字相乘：找两个数，和为 5、积为 6，即 2 和 3。\nx²+5x+6=(x+2)(x+3)。"},
+
+{c:"poly",t:"因式分解",y:"blank",d:"难",s:"分解因式：2x²-8 = ______。",a:"2(x+2)(x-2)",k:["2(x-2)(x+2)"],
+ w:"先提公因式 2：2x²-8=2(x²-4)，\n再用平方差公式：2(x²-4)=2(x+2)(x-2)。"},
+
+{c:"frac",t:"负指数幂",y:"blank",d:"难",s:"计算：(a/b)⁻² = ______。",a:"b²/a²",k:["(b/a)²"],
+ w:"(a/b)⁻²=1÷(a/b)²=1÷(a²/b²)=b²/a²。\n也可看作底数取倒数、指数变正：(b/a)²=b²/a²。"},
+
+{c:"frac",t:"分式化简",y:"single",d:"难",s:"化简 (x²-2x)/(x²-4x+4) 的结果是（　）",
+ o:["x/(x-2)","x/(x+2)","(x-2)/x","x-2"],a:"A",
+ w:"分子提公因式、分母是完全平方式：\n(x²-2x)/(x²-4x+4)=x(x-2)/(x-2)²=x/(x-2)（x≠2）。选 A。"},
+
+{c:"frac",t:"分式方程",y:"blank",d:"难",s:"解分式方程：x/(x-1) = 2，得 x=______。",a:"2",
+ w:"两边乘 (x-1)：x=2(x-1)，即 x=2x-2，得 x=2。\n检验：x=2 时 x-1≠0，是原方程的解。"},
+
+{c:"frac",t:"分式应用",y:"single",d:"难",s:"甲、乙两地相距 s 千米，某人去时速度为 v₁，返回速度为 v₂，则往返全程的平均速度是（　）",
+ o:["(v₁+v₂)/2","2v₁v₂/(v₁+v₂)","v₁v₂/(v₁+v₂)","s/(v₁+v₂)"],a:"B",
+ w:"平均速度=总路程÷总时间。\n总路程=2s，总时间=s/v₁+s/v₂。\n平均速度=2s÷(s/v₁+s/v₂)=2v₁v₂/(v₁+v₂)。\n注意：平均速度不等于速度的平均数。选 B。"},
+
+{c:"frac",t:"分式值为0",y:"blank",d:"难",s:"若分式 (|x|-1)/(x-1) 的值为 0，则 x=______。",a:"-1",
+ w:"分式值为 0 要满足：分子=0 且分母≠0。\n|x|-1=0 得 x=±1；但 x=1 时分母为 0，舍去。\n所以 x=-1。"},
+
+{c:"poly",t:"因式分解",y:"multi",d:"难",s:"下列各式中，能用平方差公式分解因式的是（　）（多选）",
+ o:["x²-y²","x²+y²","-x²+y²","x²-2y²"],a:["A","C"],
+ w:"平方差公式要求两项都是平方且符号相反。\nA：x²-y²=(x+y)(x-y)，可以；\nB：x²+y² 两项同号，不能；\nC：-x²+y²=y²-x²=(y+x)(y-x)，可以；\nD：x²-2y² 第二项不是平方，不能。\n选 A、C。"},
+
+{c:"frac",t:"分式化简",y:"multi",d:"难",s:"下列分式化简正确的是（　）（多选）",
+ o:["x²/x = x","(x+1)²/(x+1) = x+1","(a+b)/(a-b) 可约分为 1","2x/(4x²) = 1/(2x)"],a:["A","B","D"],
+ w:"A：x²/x=x（x≠0），正确；\nB：(x+1)²/(x+1)=x+1（x≠-1），正确；\nC：(a+b)/(a-b) 分子分母无公因式，不能约分，错误；\nD：2x/(4x²)=1/(2x)（x≠0），正确。\n选 A、B、D。"}
+];
+
+var WKEY="m8math_wrong_v1";
+function loadWrong(){try{return JSON.parse(localStorage.getItem(WKEY)||"[]")}catch(e){return[]}}
+function saveWrong(a){try{localStorage.setItem(WKEY,JSON.stringify(a))}catch(e){}}
+function setWrong(id,on){var a=loadWrong();a=a.filter(function(x){return x!==id});if(on)a.push(id);saveWrong(a)}
+
+var filters={kw:"",chap:"all",type:"all",diff:"all"};
+var list=[],idx=0,correct=0,log=[];
+var cur={sel:[],txt:""};
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function norm(s){return String(s==null?"":s).trim().toLowerCase().replace(/\s+/g,"").replace(/[×·⋅*＊]/g,"*").replace(/[÷／]/g,"/").replace(/（/g,"(").replace(/）/g,")").replace(/[−–—]/g,"-").replace(/°/g,"").replace(/度/g,"").replace(/²/g,"^2").replace(/³/g,"^3")}
+function splitVals(s){return String(s==null?"":s).split(/[、,，;；或]+/).filter(function(x){return x.trim()!==""}).map(norm)}
+function arrEq(a,b){a=a.slice().sort();b=b.slice().sort();return a.length===b.length&&a.every(function(x,i){return x===b[i]})}
+
+function matched(){
+  var kw=filters.kw.trim();
+  return BANK.filter(function(q){
+    if(filters.chap!=="all"&&q.c!==filters.chap)return false;
+    if(filters.type!=="all"&&q.y!==filters.type)return false;
+    if(filters.diff!=="all"&&q.d!==filters.diff)return false;
+    if(kw){
+      var hay=(q.s+" "+q.t+" "+CHAP[q.c]+" "+TYPE[q.y]+" "+(q.o?q.o.join(" "):"")+" "+q.w).toLowerCase();
+      if(hay.indexOf(kw.toLowerCase())<0)return false;
+    }
+    return true;
+  });
+}
+
+function renderChips(el,items,val,onPick){
+  el.innerHTML="";
+  items.forEach(function(it){
+    var b=document.createElement("button");
+    b.className="chip"+(val===it.v?" on":"");
+    b.textContent=it.l;
+    b.onclick=function(){onPick(it.v)};
+    el.appendChild(b);
+  });
+}
+function buildHome(){
+  renderChips($("chapChips"),
+    [{v:"all",l:"全部"}].concat(Object.keys(CHAP).map(function(k){return{v:k,l:CHAP[k].replace(/^第.+章\s*/,"")}})),
+    filters.chap,function(v){filters.chap=v;buildHome()});
+  renderChips($("typeChips"),
+    [{v:"all",l:"全部"},{v:"single",l:"单选"},{v:"multi",l:"多选"},{v:"blank",l:"填空"}],
+    filters.type,function(v){filters.type=v;buildHome()});
+  renderChips($("diffChips"),
+    [{v:"all",l:"全部"},{v:"中",l:"中等"},{v:"难",l:"较难"}],
+    filters.diff,function(v){filters.diff=v;buildHome()});
+  var m=matched();
+  $("count").textContent="匹配到 "+m.length+" 道题"+(filters.kw.trim()?"（关键词「"+filters.kw.trim()+"」）":"");
+}
+
+function show(id){["home","quiz","result"].forEach(function(x){$(x).hidden=(x!==id)})}
+
+function uniq(arr){var seen={},out=[];arr.forEach(function(q){if(q.id&&!seen[q.id]){seen[q.id]=1;out.push(q)}});return out}
+function startPractice(questions){
+  list=uniq(questions);idx=0;correct=0;log=[];
+  if(!list.length){return}
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q=list[idx];
+  $("prog").textContent="第 "+(idx+1)+" / "+list.length+" 题";
+  $("scoreTxt").textContent="已对 "+correct;
+  $("submit").hidden=false;
+  $("next").hidden=true;
+  $("resultBox").hidden=true;
+  cur={sel:[],txt:""};
+  var card=$("qcard");card.innerHTML="";
+  renderStem(card,q);
+  renderOptions(card,q);
+  saveSession();
+}
+
+function renderStem(card,q){
+  var badges=document.createElement("div");badges.className="badges";
+  [TYPE[q.y],CHAP[q.c].replace(/^第.+章\s*/,""),DIFF[q.d],q.t].forEach(function(t){
+    var s=document.createElement("span");s.className="badge"+(t===DIFF[q.d]?"":" gray");s.textContent=t;badges.appendChild(s);
+  });
+  card.appendChild(badges);
+  var stem=document.createElement("div");stem.className="stem";stem.textContent=q.s;card.appendChild(stem);
+  if(q.fig){var fig=document.createElement("div");fig.className="fig";fig.innerHTML=q.fig;card.appendChild(fig)}
+}
+function renderOptions(card,q){
+  if(q.y==="blank"){
+    var inp=document.createElement("input");inp.type="text";inp.id="blankInput";
+    inp.placeholder="请输入答案（数字、字母或式子）";
+    inp.oninput=function(){cur.txt=this.value};
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();submitAnswer()}});
+    card.appendChild(inp);
+  }else{
+    var wrap=document.createElement("div");wrap.className="opts";
+    var L="ABCDEFGH";
+    q.o.forEach(function(t,i){
+      var b=document.createElement("button");b.className="opt";b.dataset.i=i;
+      b.setAttribute("aria-pressed","false");
+      b.innerHTML="<b>"+L[i]+".</b> "+t;
+      b.onclick=function(){
+        if(q.y==="single"){cur.sel=[L[i]]}
+        else{var j=cur.sel.indexOf(L[i]);if(j>=0)cur.sel.splice(j,1);else cur.sel.push(L[i])}
+        paintOpts(wrap,q);
+      };
+      wrap.appendChild(b);
+    });
+    card.appendChild(wrap);
+  }
+}
+
+function paintOpts(wrap,q){
+  var L="ABCDEFGH";
+  Array.prototype.forEach.call(wrap.children,function(b){
+    var ch=L[+b.dataset.i];
+    var on=cur.sel.indexOf(ch)>=0;
+    b.classList.toggle("sel",on);
+    b.setAttribute("aria-pressed",on?"true":"false");
+  });
+}
+
+function grade(q){
+  var user,ok;
+  if(q.y==="blank"){
+    user=cur.txt.trim();
+    var u=norm(cur.txt);
+    var acc=[norm(q.a)].concat((q.k||[]).map(norm));
+    ok=acc.indexOf(u)>=0;
+    if(!ok&&/[、;；或]/.test(q.a)){var us=splitVals(cur.txt).sort().join(","),as=splitVals(q.a).sort().join(",");if(us&&us===as)ok=true}
+    if(!ok&&u){var un=parseFloat(u),an=parseFloat(norm(q.a));if(!isNaN(un)&&!isNaN(an)&&Math.abs(un-an)<1e-9)ok=true}
+    if(!user){alert("请先填写答案");return null}
+  }else{
+    if(!cur.sel.length){alert("请先选择答案");return null}
+    user=cur.sel.slice().sort().join("");
+    ok=q.y==="single"?user===q.a:arrEq(cur.sel,q.a);
+  }
+  return {user:user,ok:ok};
+}
+
+function submitAnswer(){
+  var q=list[idx];
+  var r=grade(q);if(r===null)return;
+  if(r.ok)correct++;
+  log.push({q:q,user:r.user,ok:r.ok});
+  setWrong(q.id,!r.ok);
+  $("scoreTxt").textContent="已对 "+correct;
+  // 锁定作答区
+  var card=$("qcard");
+  var inp=$("blankInput");if(inp)inp.disabled=true;
+  Array.prototype.forEach.call(card.querySelectorAll(".opt"),function(b){
+    b.disabled=true;
+    var ch="ABCDEFGH"[+b.dataset.i];
+    var isAns=q.y==="single"?q.a===ch:(q.a.indexOf(ch)>=0);
+    if(isAns)b.classList.add("right");
+    else if(cur.sel.indexOf(ch)>=0)b.classList.add("wrong");
+  });
+  // 结果与解析
+  var box=$("resultBox");box.hidden=false;box.innerHTML="";box.setAttribute("role","status");box.setAttribute("aria-live","polite");
+  var v=document.createElement("div");v.className="verdict "+(r.ok?"ok":"no");
+  v.textContent=r.ok?"✓ 回答正确":"✗ 回答错误";
+  box.appendChild(v);
+  var u=document.createElement("div");u.className="kv";u.innerHTML="你的答案：<b>"+escapeHtml(r.user)+"</b>";box.appendChild(u);
+  var correctTxt=q.y==="multi"?q.a.slice().sort().join("、"):q.a;
+  var c2=document.createElement("div");c2.className="kv";c2.innerHTML="正确答案：<b>"+escapeHtml(correctTxt)+"</b>";box.appendChild(c2);
+  var ex=document.createElement("div");ex.className="explain";ex.textContent="解析\n"+q.w;box.appendChild(ex);
+  $("submit").hidden=true;
+  $("next").textContent=(idx===list.length-1)?"查看结果":"下一题";
+  $("next").hidden=false;
+  saveSession();
+}
+
+function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function nextQuestion(){
+  idx++;
+  if(idx>=list.length){renderResult();return}
+  renderQuestion();
+}
+
+function renderResult(){
+  show("result");
+  try{sessionStorage.removeItem(SKEY)}catch(e){}
+  $("rScore").textContent=correct;
+  $("rTotal").textContent=list.length;
+  $("rRate").textContent=(list.length?Math.round(correct/list.length*100):0)+"%";
+  var box=$("rList");box.innerHTML="";
+  log.forEach(function(it,i){
+    var d=document.createElement("div");d.className="rec";
+    var t=document.createElement("div");t.className="t";
+    t.innerHTML=(i+1)+". "+TYPE[it.q.y]+" · "+CHAP[it.q.c].replace(/^第.+章\s*/,"")+"　<span class=\""+(it.ok?"ok":"no")+"\">"+(it.ok?"✓":"✗")+"</span>";
+    d.appendChild(t);
+    var s=document.createElement("div");s.className="t";s.style.marginTop="2px";s.textContent=it.q.s.length>30?it.q.s.slice(0,30)+"…":it.q.s;
+    d.appendChild(s);
+    if(!it.ok){
+      var a=document.createElement("div");a.className="t";
+      var ct=it.q.y==="multi"?it.q.a.slice().sort().join("、"):it.q.a;
+      a.innerHTML="正确答案：<b>"+escapeHtml(ct)+"</b>";
+      d.appendChild(a);
+    }
+    box.appendChild(d);
+  });
+}
+
+function redoWrong(){
+  var wrong=log.filter(function(it){return !it.ok}).map(function(it){return it.q});
+  if(!wrong.length){alert("本次没有错题");return}
+  startPractice(wrong);
+}
+
+function wrongBook(){
+  var ids=loadWrong();
+  if(!ids.length){alert("错题本为空，继续加油！");return}
+  var qs=ids.map(function(id){for(var i=0;i<BANK.length;i++){if(BANK[i].id===id)return BANK[i]}return null}).filter(Boolean);
+  if(!qs.length){alert("错题本为空");return}
+  startPractice(qs);
+}
+
+function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return "q"+(h>>>0).toString(36)}
+function onKey(e){
+  if(document.hidden||$("quiz").hidden)return;
+  var q=list[idx];if(!q||q.y==="blank")return;
+  var i="ABCDEFGH".indexOf(e.key.toUpperCase());
+  if(i<0||i>=q.o.length)return;
+  var ch=e.key.toUpperCase();
+  if(q.y==="single"){cur.sel=[ch]}
+  else{var j=cur.sel.indexOf(ch);if(j>=0)cur.sel.splice(j,1);else cur.sel.push(ch)}
+  var wrap=$("qcard").querySelector(".opts");if(wrap)paintOpts(wrap,q);
+  e.preventDefault();
+}
+var SKEY="m8math_session";
+function saveSession(){
+  if(!list.length)return;
+  try{sessionStorage.setItem(SKEY,JSON.stringify({ids:list.map(function(q){return q.id}),idx:idx,correct:correct,log:log.map(function(it){return{id:it.q.id,user:it.user,ok:it.ok}})}))}catch(e){}
+}
+function restoreSession(){
+  var s;try{s=JSON.parse(sessionStorage.getItem(SKEY)||"null")}catch(e){s=null}
+  if(!s||!s.ids||!s.ids.length)return;
+  var byId={};BANK.forEach(function(q){byId[q.id]=q});
+  list=s.ids.map(function(id){return byId[id]}).filter(Boolean);
+  if(!list.length)return;
+  idx=Math.min(s.idx||0,list.length-1);
+  correct=s.correct||0;
+  log=(s.log||[]).map(function(it){var q=byId[it.id];return q?{q:q,user:it.user,ok:it.ok}:null}).filter(Boolean);
+  show("quiz");
+  if(idx>=list.length-1&&log.length>=list.length){renderResult();return}
+  renderQuestion();
+}
+function init(){
+  BANK.forEach(function(q){q.id=hash(q.c+"|"+q.y+"|"+q.s)});
+  buildHome();
+  document.addEventListener("keydown",onKey);
+  $("goSearch").onclick=function(){filters.kw=$("kw").value;buildHome()};
+  var kwTimer=null;
+  $("kw").addEventListener("input",function(){var v=this.value;clearTimeout(kwTimer);kwTimer=setTimeout(function(){filters.kw=v;buildHome()},300)});
+  $("kw").addEventListener("keydown",function(e){if(e.key==="Enter"){filters.kw=$("kw").value;buildHome()}});
+  $("start").onclick=function(){var m=matched();if(!m.length){alert("没有匹配的题目，请调整条件");return}startPractice(shuffle(m))};
+  $("random10").onclick=function(){var m=matched();if(!m.length){alert("没有匹配的题目");return}startPractice(shuffle(m).slice(0,10))};
+  $("wrongbook").onclick=wrongBook;
+  $("submit").onclick=submitAnswer;
+  $("next").onclick=nextQuestion;
+  $("backHome").onclick=function(){show("home");buildHome()};
+  $("backHome2").onclick=function(){show("home");buildHome()};
+  $("redoWrong").onclick=redoWrong;
+  $("again").onclick=function(){startPractice(shuffle(list))};
+  restoreSession();
+}
+init();
+</script>
+</body>
+</html>
